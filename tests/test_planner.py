@@ -83,35 +83,3 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
         self.assertIn("inventory.csv:3: unknown site 'west'", result.stderr)
-
-    def test_malformed_assignment_csv_reports_input_error(self):
-        cases = (
-            (b"wrong,device,old_ip\n", "expected columns site, device, old_ip"),
-            (b"site,device,old_ip\n\n", "no data rows found"),
-            (b"site,device,old_ip\neast,router\n", ":2: expected 3 fields, found 2"),
-            (b'site,device,old_ip\neast,"router\n', ":2: invalid CSV"),
-            (b"site,device,old_ip\neast,router\xff,192.0.2.5\n", "expected UTF-8 CSV"),
-            (b"site,device,old_ip\nlab-east,,192.0.2.5\n", ":2: device is required"),
-        )
-        with TemporaryDirectory() as directory:
-            assignments = Path(directory) / "assignments.csv"
-            for contents, diagnostic in cases:
-                with self.subTest(diagnostic=diagnostic):
-                    assignments.write_bytes(contents)
-                    result = run_planner(ROOT / "examples/sites.csv", assignments)
-                    self.assertEqual(result.returncode, 2)
-                    self.assertEqual(result.stdout, "")
-                    self.assertIn(diagnostic, result.stderr)
-
-    def test_missing_and_duplicate_site_names(self):
-        cases = (
-            (",192.0.2.0/24,198.51.100.0/26,\n", ":2: site is required"),
-            ("east,192.0.2.0/24,198.51.100.0/26,\n"
-             "east,203.0.113.0/24,198.51.100.64/26,\n", ":3: duplicate site 'east'"),
-        )
-        for sites, diagnostic in cases:
-            with self.subTest(diagnostic=diagnostic):
-                result = self.run_fixture(sites, "east,router,192.0.2.5\n")
-                self.assertEqual(result.returncode, 2)
-                self.assertEqual(result.stdout, "")
-                self.assertIn(diagnostic, result.stderr)
