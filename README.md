@@ -4,6 +4,8 @@
 
 Generate a reviewable IPv4 migration map from current assignments and proposed subnets. The planner preserves each address's offset from the old subnet's network address. It writes CSV to standard output and makes no network changes.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local tests, coverage, and pull request requirements.
+
 ## Quick start
 
 Requires Python 3.9 or later. No third-party dependencies.
