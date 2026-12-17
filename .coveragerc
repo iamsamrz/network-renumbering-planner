@@ -1,0 +1,7 @@
+[run]
+branch = True
+include = */planner.py
+patch = subprocess
+
+[report]
+precision = 1
