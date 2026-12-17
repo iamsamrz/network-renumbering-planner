@@ -1,0 +1,8 @@
+site,device,old_ip
+lab-east,east-access-01,192.0.2.20
+lab-east,east-core-01,192.0.2.12
+lab-east,east-gateway,192.0.2.1
+lab-east,east-sensor,192.0.2.63
+lab-east,east-camera,192.0.2.80
+lab-west,west-core-01,203.0.113.12
+lab-west,west-access-01,203.0.113.30
