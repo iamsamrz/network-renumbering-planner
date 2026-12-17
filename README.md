@@ -1,6 +1,6 @@
 # Network Renumbering Planner
 
-[![Tests](https://github.com/iamsamrz/network-renumbering-planner/actions/workflows/tests.yml/badge.svg?branch=main&event=push)](https://github.com/iamsamrz/network-renumbering-planner/actions/workflows/tests.yml) [![Latest release](https://img.shields.io/github/v/release/iamsamrz/network-renumbering-planner?label=release)](https://github.com/iamsamrz/network-renumbering-planner/releases/latest) [![MIT license](https://img.shields.io/github/license/iamsamrz/network-renumbering-planner)](LICENSE)
+[![Tests](https://github.com/iamsamrz/network-renumbering-planner/actions/workflows/tests.yml/badge.svg?branch=main&event=push)](https://github.com/iamsamrz/network-renumbering-planner/actions/workflows/tests.yml) [![Latest release](https://img.shields.io/github/v/release/iamsamrz/network-renumbering-planner?label=release)](https://github.com/iamsamrz/network-renumbering-planner/releases/latest) [![MIT license](https://img.shields.io/github/license/iamsamrz/network-renumbering-planner)](LICENSE) [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB)](#quick-start)
 
 Generate a reviewable IPv4 migration map from current assignments and proposed subnets. The planner preserves each address's offset from the old subnet's network address. It writes CSV to standard output and makes no network changes.
 
