@@ -42,6 +42,15 @@ jobs:
           name: coverage
           path: coverage.json
           if-no-files-found: error
+      - name: Enforce 95% coverage minimum
+        if: matrix.python-version == '3.14'
+        run: |
+          percent=$(jq -er '.totals.percent_covered | numbers' coverage.json)
+          if ! jq -en --argjson percent "$percent" '$percent >= 95' >/dev/null; then
+            echo "::error::Coverage is $percent%, below the 95% minimum."
+            exit 1
+          fi
+          echo "Coverage is $percent%, meeting the 95% minimum."
       - name: Verify the two-site sample exit status
         shell: bash
         run: |
