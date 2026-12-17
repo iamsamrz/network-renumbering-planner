@@ -1,5 +1,7 @@
 # Network Renumbering Planner
 
+[![Tests](https://github.com/iamsamrz/network-renumbering-planner/actions/workflows/tests.yml/badge.svg?branch=main&event=push)](https://github.com/iamsamrz/network-renumbering-planner/actions/workflows/tests.yml)
+
 Generate a reviewable IPv4 migration map from current assignments and proposed subnets. The planner preserves each address's offset from the old subnet's network address. It writes CSV to standard output and makes no network changes.
 
 ## Quick start
